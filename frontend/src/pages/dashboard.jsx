@@ -18,7 +18,7 @@ const Dashboard = () => {
 
   const fetchExpenses = async () => {
     try {
-      const res = await axios.get('http://localhost:5000/api/expenses', {
+      const res = await axios.get('https://coinly-y7wd.onrender.com/api/expenses', {
         headers: { Authorization: token }
       });
       setExpenses(res.data);
@@ -34,7 +34,7 @@ const Dashboard = () => {
   const handleAdd = async (e) => {
     e.preventDefault();
     try {
-      await axios.post('http://localhost:5000/api/expenses',
+      await axios.post('https://coinly-y7wd.onrender.com/api/expenses',
         { title, amount: Number(amount), category, description, date },
         { headers: { Authorization: token } }
       );
@@ -50,7 +50,7 @@ const Dashboard = () => {
 
   const handleDelete = async (id) => {
     try {
-      await axios.delete(`http://localhost:5000/api/expenses/${id}`, {
+      await axios.delete(`https://coinly-y7wd.onrender.com/api/expenses/${id}`, {
         headers: { Authorization: token }
       });
       fetchExpenses();
